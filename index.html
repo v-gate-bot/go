@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>V-GATE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060606;
+            --pink: #FF0EE1;
+            --cyan: #39EDFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg);
+            font-family: 'Noto Sans TC', sans-serif;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px env(safe-area-inset-bottom, 16px);
+        }
+
+        /* 背景微光效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,14,225,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .logo {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .tagline {
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 44px;
+        }
+
+        .links {
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0 20px;
+            height: 64px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* TG 按鈕 */
+        .btn-tg {
+            background: linear-gradient(135deg, #1a9bd4 0%, var(--cyan) 100%);
+            box-shadow: 0 0 20px rgba(57,237,255,0.25);
+        }
+
+        /* LINE 按鈕 */
+        .btn-line {
+            background: linear-gradient(135deg, #04a844 0%, #06C755 100%);
+            box-shadow: 0 0 20px rgba(6,199,85,0.2);
+        }
+
+        /* 官網按鈕 */
+        .btn-shop {
+            background: linear-gradient(135deg, #cc00b3 0%, var(--pink) 100%);
+            box-shadow: 0 0 20px rgba(255,14,225,0.25);
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+        }
+
+        .btn-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .btn-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-desc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.75);
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .divider-text {
+            font-size: 11px;
+            color: rgba(255,255,255,0.25);
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: rgba(255,255,255,0.15);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo">V-GATE</div>
+    <div class="tagline">糖果屋・直送到你手上</div>
+
+    <div class="links">
+
+        <!-- Telegram 頻道 -->
+        <a href="https://t.me/PLACEHOLDER_TG_CHANNEL" class="btn btn-tg" id="btn-tg">
+            <span class="btn-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.981l-2.965-.924c-.643-.204-.658-.643.136-.953l11.57-4.461c.537-.194 1.006.131.83.944l.163-.366z"/>
+                </svg>
+            </span>
+            <span class="btn-text">
+                <span class="btn-label">加入 Telegram 頻道</span>
+                <span class="btn-desc">新品、優惠、限時活動第一手通知</span>
+            </span>
+        </a>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-text">或</div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- LINE 客服 -->
+        <a href="https://line.me/R/ti/p/PLACEHOLDER_LINE_ID" class="btn btn-line" id="btn-line">
+            <span class="btn-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                </svg>
+            </span>
+            <span class="btn-text">
+                <span class="btn-label">LINE 客服諮詢</span>
+                <span class="btn-desc">訂單問題、商品疑問、客訴處理</span>
+            </span>
+        </a>
+
+        <!-- 官網 -->
+        <a href="https://PLACEHOLDER_DOMAIN" class="btn btn-shop" id="btn-shop">
+            <span class="btn-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zm-8.54 12.27L6.5 12H10v-2h4v2h3.5l-5.5 5.5zM5.12 5l.81-1h12l.94 1H5.12z"/>
+                </svg>
+            </span>
+            <span class="btn-text">
+                <span class="btn-label">進官網逛逛</span>
+                <span class="btn-desc">全系列商品・超商取貨・貨到付款</span>
+            </span>
+        </a>
+
+    </div>
+
+    <div class="footer">© V-GATE · Bear Mochi</div>
+
+    <script>
+        // 讀取 ?ref= 參數，自動帶入官網連結（追蹤地推業務員）
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var ref = params.get('ref');
+            if (ref) {
+                var shopBtn = document.getElementById('btn-shop');
+                try {
+                    var url = new URL(shopBtn.href);
+                    url.searchParams.set('ref', ref);
+                    shopBtn.href = url.toString();
+                } catch (e) {}
+            }
+        })();
+    </script>
+
+</body>
+</html>
